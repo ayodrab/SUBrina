@@ -4,7 +4,7 @@ export const PAYPAL_POOL_URL = 'https://www.paypal.com/pool/9sXuCfXhbW?sr=ancr';
 export const TELEGRAM_AYO_URL = 'https://t.me/ayodrab';
 
 export const INITIAL_FUNDRAISING_GOAL = 11385;
-export const CURRENT_TOTAL_RAISED = 1345;
+export const CURRENT_TOTAL_RAISED = 2088;
 
 // Optional manually maintained date when the total was verified.
 // Set to null to omit. When provided, shown gently alongside the progress.
@@ -26,12 +26,11 @@ export const FLAGSHIP_NEO_BUDGET: BudgetData = {
       name: "SAWMOD Horn Tops (2 Cabinets)",
       subtotal: 2090,
       items: [
-        { name: "CNC 12 mm Baltic Birch Flatpacks", cost: 400 },
-        { name: "3D-Printed Waveguide & Flange Set (PET-CF)", cost: 170 },
+        { name: "CNC Baltic Birch Flatpack Bundle (includes 3D-printed horn & accessories)", cost: 599 },
         { name: "4 × B&C 10NDL88 LF Drivers (10\")", cost: 780 },
         { name: "4 × B&C 4NDF34 MF Drivers (4\")", cost: 320 },
         { name: "2 × B&C DE360 / DH450H HF Drivers (1\")", cost: 260 },
-        { name: "Hardware, Neutrik NL8 Sockets, Grilles & Foam", cost: 160 }
+        { name: "Front Metal Mounting Bracket / Rigging Hardware (TBD — still figuring out)", cost: 131 }
       ]
     },
     {
@@ -121,6 +120,15 @@ export const FUNDRAISING_MILESTONES: FundraisingMilestone[] = [
     details: 'Designed by Horner Audio. Four 18-inch reflex subwoofers tuned for bass you can physically feel without distortion.',
     isKeyHeart: false,
     tag: 'Step 3'
+  },
+  {
+    id: 'milestone-4',
+    targetAmount: 11385,
+    title: 'Stage 4: Complete Rig & Slipcovers',
+    summary: 'Custom padded slipcovers, finish & full independence',
+    details: 'Padded transport slipcovers, protective metallic finish, hardware spares, and 10% contingency buffer to keep the system road-ready for 15+ years.',
+    isKeyHeart: false,
+    tag: 'Step 4'
   }
 ];
 
@@ -130,7 +138,7 @@ export const INITIAL_BUDGET_ITEMS: BudgetItem[] = [
     category: 'The Tops (Step 1)',
     title: '2 × SAWMOD Multiple Entry Horns',
     cost: 2090,
-    funded: 1345,
+    funded: 2088,
     description: 'Designed by JW Audio with build support from Horner Audio. Five speaker drivers inside each cabinet, all firing out of the exact same horn.',
     icon: 'Megaphone',
     specs: '5 drivers per horn • JW Audio design • Point-source wavefront'
