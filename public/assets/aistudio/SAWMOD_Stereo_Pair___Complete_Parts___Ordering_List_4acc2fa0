@@ -1,0 +1,55 @@
+JW Sound SAWMOD (Rev 1.03) — Stereo Pair Bill of Materials & Ordering List,,,,,,,,,,
+,,,,,,,,,,
+Category,Part / Component,Qty / Box,Qty (Pair),Est. Unit Price (EUR),Est. Total (EUR),,,Carlos Price per Piece ,w/o Shipping,Carlos Price
+1. Drivers (Audio Transducers),,,,,,,,,,
+1. Drivers,LF Woofer,2,4,€248.91,€995.64,175.00,208.25,€239.49,,957.95€
+1. Drivers,MF Midrange,2,4,€49.00,€196.00,26.00,30.94,€41.00,,164.00€
+1. Drivers,HF Compression Driver,1,2,€95.00,€190.00,60.00,71.40,€85.00,,170.00€
+2. Passive MF/HF Crossover Components (2 Boards Total — 1 per Cabinet),,,,,,,,,,
+2. Crossover,Inductor L1 (1.2 mH),1,2,€12.95,€25.90,7.43,8.84,€11.94,,23.87€
+2. Crossover,Inductor L2 (1.0 mH),1,2,€11.95,€23.90,6.63,7.89,€10.65,,21.30€
+2. Crossover,Inductor L3 (0.22 mH),1,2,€6.95,€13.90,4.10,4.88,€6.59,,13.17€
+2. Crossover,Inductor L4 (0.80 mH),1,2,€18.95,€37.90,6.25,7.44,€16.00,,32.00€
+2. Crossover,Capacitor C1 (1.5 uF),1,2,€1.49,€2.98,0.71,0.84,€1.14,,2.28€
+2. Crossover,Capacitor C2 (0.33 uF),1,2,€1.25,€2.50,0.64,0.76,€1.03,,2.06€
+2. Crossover,Capacitor C3 (10 uF),1,2,€4.95,€9.90,4.00,4.76,€6.43,,12.85€
+2. Crossover,Capacitor C4 (27 uF),1,2,€9.50,€19.00,6.54,7.78,€9.00,,18.00€
+2. Crossover,Resistor R1 (10 Ohm 10 W),1,2,€1.99,€3.98,0.34,0.40,€2.00,,4.00€
+2. Crossover,Resistor R2 (1.2 Ohm 20 W),1,2,€6.95,€13.90,0.77,0.92,€3.00,,6.00€
+"3. Cabinet Hardware, Connectors & Wiring (Lautsprecher-Technik.de)",,,,,,,,,,
+3. Hardware & Wiring,Pole-Mount Top Hat,1,2,€10.90,€21.80,,,€10.90,,21.80€
+3. Hardware & Wiring,Rubber Feet,4,8,€0.90,€7.20,,,€0.40,,3.20€
+3. Hardware & Wiring,Speakon Chassis Jacks,2,4,€3.99,€15.96,,,€3.80,,15.20€
+3. Hardware & Wiring,External 4-Pole Speakon Cables (2x 10 m),1,2,€78.00,€156.00,,,€67.00,,134.00€
+3. Hardware & Wiring,Foam Gasket Tape,0.5,1,€6.95,€6.95,,,€4.00,,4.00€
+3. Hardware & Wiring,Internal LF Speaker Cable,4,8,€3.49,€27.92,,,€2.80,,22.40€
+3. Hardware & Wiring,Internal MF/HF Speaker Cable,2,4,€3.49,€13.96,,,€2.80,,11.20€
+3. Hardware & Wiring,Crimp Terminals & Ferrules Pack,14,28,€0.25,€7.00,,,€0.24,,6.72€
+4. Metric Fasteners & Threaded Inserts (Hardware / Fastener Order),,,,,,,,,,
+4. Fasteners,M4 Brass Heat-Set Inserts,1,1,€9.49,€9.49,,,,,
+4. Fasteners,M4 x 12 mm Button-Head Bolts,18,36,€0.33,€11.88,,,,,
+4. Fasteners,M4 x 25 mm Button-Head Bolts,14,28,€0.33,€9.24,,,,,
+4. Fasteners,M4 T-Nuts (Einschlagmuttern),14,28,€0.14,€3.92,,,,,
+4. Fasteners,M5 x 12 mm Countersunk Bolts,2,4,€0.33,€1.32,,,,,
+4. Fasteners,M5 x 20 mm Button-Head Bolts,8,16,€0.33,€5.28,,,,,
+4. Fasteners,M5 T-Nuts (Einschlagmuttern),8,16,€0.15,€2.40,,,,,
+4. Fasteners,M6 x 25 mm Countersunk Bolts,3,6,€0.33,€1.98,,,,,
+4. Fasteners,M6 T-Nuts (Einschlagmuttern),3,6,€0.15,€0.90,,,,,
+4. Fasteners,3.5 x 16 mm Countersunk Wood Screws,1,1,€3.02,€3.02,,,,,
+4. Fasteners,4.0 x 12 mm Pan-Head Wood Screws,0.5,1,€6.43,€6.43,,,,,
+4. Fasteners,M4 x 10 mm PCB Standoffs + Screws,4,8,€0.33,€2.64,,,,,
+"5. Adhesives, Sealants & Shop Consumables",,,,,,,,,,
+5. Consumables,D3/D4 PVA Wood Glue,0.5,1,€4.95,€4.95,,,,,
+5. Consumables,Expanding PU Glue or Caulking Sealant,0.5,1,€12.95,€12.95,,,,,
+5. Consumables,2-Part Epoxy or 3D Gloop,0.5,1,€10.45,€10.45,,,,,
+5. Consumables,Wood Filler & Sandpaper,0.5,1,€7.25,€7.25,,,,,
+5. Consumables,Loctite 243 Threadlocker,0.5,1,€14.99,€14.99,,,,,
+6. Custom Fabrication (CNC / Laser / 3D Print / PCB),,,,,,,,,,
+6. Fabrication,CNC 12 mm Baltic Birch Flatpack,1,2,€170.00,€340.00,,,,,
+6. Fabrication,Laser-Cut 3.2 mm Grille Trim Ring,1,2,€25.00,€50.00,,,,,
+6. Fabrication,3D-Printed Waveguide Kit (PETG-CF),1,2,€110.00,€220.00,,,,,
+6. Fabrication,Passive Crossover PCBs (5-pack),1,2,€7.50,€15.00,,,,,
+GRAND TOTAL,Complete SAWMOD Stereo Pair (2 Cabinets),,251,,"€2,526.38",,,,,
+,,,,,,,,,,
+,,,,,,,,,,
+,,,,,"1,792.29€",,,,,"1,646.01€"

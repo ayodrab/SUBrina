@@ -1,192 +1,243 @@
 import React, { useState } from 'react';
-import { ChevronDown, ShieldAlert, Sparkles, HelpCircle } from 'lucide-react';
-import { FLAGSHIP_NEO_BUDGET } from '../data';
+import { ChevronDown } from 'lucide-react';
+import { MASTER_PROJECT_BUDGET, CURRENT_TOTAL_RAISED } from '../data';
 
 export const BudgetSection: React.FC = () => {
   const [isDetailOpen, setIsDetailOpen] = useState(false);
-  const [expandedCategories, setExpandedCategories] = useState<Record<string, boolean>>({});
 
-  const { summary, categories } = FLAGSHIP_NEO_BUDGET;
+  const {
+    minimumStartRange,
+    minimumStartAmount,
+    fullSystemRange,
+    cabinetsOnlyRange,
+    vatNote,
+    summaryRows,
+    phases,
+  } = MASTER_PROJECT_BUDGET;
 
-  const toggleCategory = (id: string) => {
-    setExpandedCategories((prev) => ({
-      ...prev,
-      [id]: !prev[id],
-    }));
-  };
-
-  const categoryNotes: Record<string, string> = {
-    finish: 'Includes wood sealer, 2K basecoat, custom epoxy resin with chrome pigment for her metallic finish, protective topcoat, fasteners, and two K&M distance mounting poles.',
-    covers: 'Custom padded slipcovers with foam and soft faux-fur lining to keep the two tops and four subwoofers from scratching when hauling them in vans and cars to events.'
-  };
+  const remainingToStart = Math.max(0, minimumStartAmount - CURRENT_TOTAL_RAISED);
 
   return (
-    <section id="budget" className="py-16 sm:py-24 px-4 sm:px-6 md:px-10 bg-[#1f0b35] text-[#fdf4ff] border-b border-white/10">
-      <div className="max-w-5xl mx-auto">
-        {/* Section Heading */}
-        <div className="max-w-3xl mb-10 text-left">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-[#FFB400] text-[#1e0538] border border-[#1e0538] shadow-[2px_2px_0_#1e0538] mb-3">
-            <span>Transparent Budget</span>
-          </span>
+    <section
+      id="budget"
+      className="py-14 sm:py-20 px-4 sm:px-6 md:px-10 bg-[#09080E] text-[#FAFAFA] border-b border-white/[0.07]"
+    >
+      <div className="max-w-6xl mx-auto">
+        <div className="max-w-3xl mb-10">
+          <span className="editorial-kicker">04 · Transparent Budget · High-Output Spec</span>
 
           <h2
-            className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-[-0.04em] leading-tight text-[#fdf4ff]"
+            className="text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold tracking-[-0.03em] leading-[1.08] text-[#FAFAFA]"
             style={{ fontFamily: 'var(--display)' }}
           >
             What the money pays for
           </h2>
 
-          <p className="text-base sm:text-lg text-white/90 leading-relaxed font-normal mt-3">
-            €11,385 is a lot of money. Building it ourselves, with Horner Audio contributing their time and workshop space, makes this possible. Here’s what we expect the build to cost.
+          <p className="text-base sm:text-[1.0625rem] text-[#A8A2B8] leading-relaxed font-normal mt-3">
+            We’ve switched to a tighter, lighter high-output build: 2× SAWMOD tops plus 4× 12-inch ported horn subs. You don’t have to fund the whole thing at once—{' '}
+            <strong className="font-mono text-[#A78BFA] font-medium tabular-nums">
+              {minimumStartRange}
+            </strong>{' '}
+            is the absolute minimum to get started with a playable Phase 1 rig (and at{' '}
+            <span className="font-mono text-[#FAFAFA] tabular-nums">
+              €{CURRENT_TOTAL_RAISED.toLocaleString()}
+            </span>{' '}
+            raised, we’re only{' '}
+            <strong className="font-mono text-[#FAFAFA] font-medium tabular-nums">
+              €{remainingToStart.toLocaleString()}
+            </strong>{' '}
+            away from{' '}
+            <span className="font-mono tabular-nums">€{minimumStartAmount.toLocaleString()}</span>).
           </p>
         </div>
 
-        {/* Budget Summary Card (Clear categories first) */}
-        <div className="p-6 sm:p-9 rounded-[2rem] bg-[#25123d] border-3 border-[#1e0538] shadow-[8px_10px_0_#f43f5e]">
-          {/* Top Level Summary Row */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pb-6 border-b border-white/10">
-            <div>
-              <span className="text-xs font-black uppercase tracking-wider text-white/60 block mb-1">
-                Equipment & Materials Subtotal
-              </span>
-              <div className="text-3xl sm:text-4xl font-black text-white" style={{ fontFamily: 'var(--display)' }}>
-                €{summary.net_subtotal.toLocaleString()}
-              </div>
-              <span className="text-xs text-white/60 mt-1 block">
-                Speakers, drivers, amps, cables, finish & covers
-              </span>
-            </div>
-
-            <div>
-              <span className="text-xs font-black uppercase tracking-wider text-[#FFB400] block mb-1">
-                10% Contingency Buffer
-              </span>
-              <div className="text-3xl sm:text-4xl font-black text-[#FFB400]" style={{ fontFamily: 'var(--display)' }}>
-                €{summary.contingency_buffer.toLocaleString()}
-              </div>
-              <span className="text-xs text-white/60 mt-1 block">
-                Price changes, forgotten items, or redo costs
-              </span>
-            </div>
-
-            <div>
-              <span className="text-xs font-black uppercase tracking-wider text-[#ec4899] block mb-1">
-                Total Budget
-              </span>
-              <div className="text-3xl sm:text-4xl font-black text-[#ec4899]" style={{ fontFamily: 'var(--display)' }}>
-                €{summary.grand_total.toLocaleString()}
-              </div>
-              <span className="text-xs text-white/60 mt-1 block">
-                Target to get the complete rig built
-              </span>
-            </div>
-          </div>
-
-          {/* Simple High-Level Category List */}
-          <div className="py-6 border-b border-white/10 space-y-3">
-            <span className="text-xs font-black uppercase tracking-wider text-[#FFB400] block mb-2">
-              Main Cost Categories
+        {/* 3-Card Bento KPI Strip */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10 tabular-nums">
+          <div className="bento-panel p-6 border-[#8B5CF6]/40 bg-[#13101D]">
+            <span className="text-xs font-mono text-[#A78BFA] block mb-2">
+              Minimum to get started (Phase 1)
             </span>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {categories.map((c) => (
-                <div
-                  key={c.id}
-                  className="p-3.5 rounded-xl bg-[#19092b] border border-white/10 flex items-center justify-between gap-3 text-xs sm:text-sm"
-                >
-                  <span className="font-bold text-white/90 truncate">{c.name}</span>
-                  <span className="font-mono font-black text-[#FFB400] shrink-0">
-                    €{c.subtotal.toLocaleString()}
-                  </span>
-                </div>
-              ))}
+            <div
+              className="text-3xl sm:text-[2.15rem] font-extrabold text-[#FAFAFA]"
+              style={{ fontFamily: 'var(--display)' }}
+            >
+              {minimumStartRange}
             </div>
+            <span className="text-xs text-[#A8A2B8] mt-2 block">
+              2× loaded SAWMOD tops (€2,370) + 10 m SpeakONs + DSP + tops amp + rack
+            </span>
           </div>
 
-          {/* Contingency Explainer */}
-          <div className="my-6 p-4 rounded-xl bg-[#19092b] border border-white/15 flex items-start gap-3 text-xs sm:text-sm text-white/80">
-            <ShieldAlert className="w-5 h-5 text-[#FFB400] shrink-0 mt-0.5" />
-            <div>
-              <strong className="text-white">Why a 10% contingency buffer (€1,035)?</strong>
-              <p className="mt-0.5 text-white/70">
-                A bit of room for price changes, things we forgot, or something we fuck up and have to redo.
-              </p>
+          <div className="bento-panel p-6">
+            <span className="text-xs font-mono text-[#726C84] block mb-2">
+              Core 6-cabinet rig (Phases 1 + 2)
+            </span>
+            <div
+              className="text-3xl sm:text-[2.15rem] font-extrabold text-[#FAFAFA]"
+              style={{ fontFamily: 'var(--display)' }}
+            >
+              {fullSystemRange}
             </div>
+            <span className="text-xs text-[#A8A2B8] mt-2 block">
+              {vatNote} · Cabinets alone: {cabinetsOnlyRange}
+            </span>
           </div>
 
-          {/* Expandable Detailed Breakdown Button */}
+          <div className="bento-panel p-6">
+            <span className="text-xs font-mono text-[#726C84] block mb-2">
+              With Phase 4 finishing (nice to have)
+            </span>
+            <div
+              className="text-3xl sm:text-[2.15rem] font-extrabold text-[#A8A2B8]"
+              style={{ fontFamily: 'var(--display)' }}
+            >
+              ~€7,820–€9,445
+            </div>
+            <span className="text-xs text-[#726C84] mt-2 block">
+              Adds epoxy &amp; metallic paint, covers, poles &amp; buffer (+€1,950–€2,500)
+            </span>
+          </div>
+        </div>
+
+        {/* Master Project Cost Summary Table */}
+        <div className="mb-8">
+          <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-4">
+            <h3
+              className="text-lg font-bold text-[#FAFAFA]"
+              style={{ fontFamily: 'var(--display)' }}
+            >
+              Master project cost summary
+            </h3>
+            <span className="text-xs font-mono text-[#726C84]">{vatNote}</span>
+          </div>
+
+          <div className="bento-panel overflow-x-auto">
+            <table className="w-full text-left border-collapse tabular-nums">
+              <thead>
+                <tr className="border-b border-white/[0.08] bg-white/[0.02] text-xs font-mono text-[#726C84]">
+                  <th className="py-3.5 px-5">Phase</th>
+                  <th className="py-3.5 px-4">System scope</th>
+                  <th className="py-3.5 px-4 text-right whitespace-nowrap">Cabinets only</th>
+                  <th className="py-3.5 px-5 text-right whitespace-nowrap">
+                    Complete w/ amps, DSP &amp; cables
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-white/[0.06] text-sm">
+                {summaryRows.map((row) => (
+                  <tr
+                    key={row.phase}
+                    className={
+                      row.isTotal ? 'bg-white/[0.03] font-bold text-[#FAFAFA]' : 'text-[#A8A2B8]'
+                    }
+                  >
+                    <td className="py-3.5 px-5 whitespace-nowrap font-mono text-xs font-semibold text-[#A78BFA]">
+                      {row.phase}
+                    </td>
+                    <td className="py-3.5 px-4 min-w-[240px] text-[#FAFAFA]/90">{row.scope}</td>
+                    <td className="py-3.5 px-4 text-right font-mono whitespace-nowrap text-[#A8A2B8]">
+                      {row.cabinetsOnly}
+                    </td>
+                    <td className="py-3.5 px-5 text-right font-mono font-semibold whitespace-nowrap text-[#FAFAFA]">
+                      {row.completeWithAmps}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <p className="mt-4 text-xs sm:text-sm text-[#726C84] leading-relaxed max-w-3xl">
+            Warnex finish and the 3U/4U amp rack are included in Phases 1 &amp; 2. Phase 4 covers the nice-to-have epoxy/metallic finish, speaker poles, padded covers, patch/power distro, and contingency buffer.
+          </p>
+        </div>
+
+        {/* Expandable Itemised Specification */}
+        <div className="bento-panel overflow-hidden">
           <button
+            type="button"
             onClick={() => setIsDetailOpen(!isDetailOpen)}
-            className="w-full py-3.5 px-5 rounded-xl bg-[#19092b] hover:bg-[#200a38] border-2 border-white/15 hover:border-[#FFB400] flex items-center justify-between gap-3 text-left transition-colors cursor-pointer"
+            className="w-full min-h-[48px] py-4 px-6 flex items-center justify-between gap-3 text-left hover:bg-white/[0.02] transition-colors cursor-pointer"
             aria-expanded={isDetailOpen}
           >
-            <span className="text-xs sm:text-sm font-black uppercase tracking-wider text-white">
-              {isDetailOpen ? 'Hide Itemised Parts List' : 'View Full Itemised Parts List (All Components)'}
+            <span className="text-sm font-semibold text-[#FAFAFA]">
+              {isDetailOpen
+                ? 'Hide full itemised specification'
+                : 'View full itemised specification (Phases 1, 2 & Phase 4 extras)'}
             </span>
-            <div className="flex items-center gap-2 text-xs font-bold text-[#FFB400]">
+            <div className="flex items-center gap-2 text-xs font-mono text-[#A78BFA] shrink-0">
               <span>{isDetailOpen ? 'Collapse' : 'Expand'}</span>
-              <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${isDetailOpen ? 'rotate-180' : ''}`} />
+              <ChevronDown
+                className={`w-4 h-4 transition-transform duration-200 ${
+                  isDetailOpen ? 'rotate-180' : ''
+                }`}
+              />
             </div>
           </button>
 
-          {/* Detailed Itemised Breakdown */}
           {isDetailOpen && (
-            <div className="mt-6 space-y-4 pt-4 border-t border-white/10 animate-in fade-in duration-200">
-              {categories.map((c) => {
-                const isExpanded = !!expandedCategories[c.id];
-                return (
-                  <div
-                    key={c.id}
-                    className="rounded-xl bg-[#19092b] border border-white/15 overflow-hidden"
-                  >
-                    <button
-                      onClick={() => toggleCategory(c.id)}
-                      className="w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-white/[0.03] transition-colors cursor-pointer"
-                      aria-expanded={isExpanded}
+            <div className="px-6 pb-8 pt-6 border-t border-white/[0.08] space-y-10 tabular-nums">
+              {phases.map((phase) => (
+                <div key={phase.id} className="space-y-4">
+                  <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-3 border-b border-white/[0.08]">
+                    <h4
+                      className="text-lg sm:text-xl font-bold text-[#FAFAFA]"
+                      style={{ fontFamily: 'var(--display)' }}
                     >
-                      <div>
-                        <div className="flex items-center gap-2">
-                          <span className="text-sm font-black uppercase text-white" style={{ fontFamily: 'var(--display)' }}>
-                            {c.name}
-                          </span>
-                          <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-white/10 text-white/70">
-                            {c.items.length} items
-                          </span>
-                        </div>
-                        {categoryNotes[c.id] && (
-                          <p className="text-[11px] text-white/60 mt-1 max-w-xl">
-                            {categoryNotes[c.id]}
-                          </p>
-                        )}
-                      </div>
-
-                      <div className="flex items-center gap-3 shrink-0">
-                        <span className="text-sm font-black font-mono text-[#FFB400]">
-                          €{c.subtotal.toLocaleString()}
-                        </span>
-                        <ChevronDown className={`w-3.5 h-3.5 text-white/50 transition-transform ${isExpanded ? 'rotate-180' : ''}`} />
-                      </div>
-                    </button>
-
-                    {/* Items List */}
-                    {isExpanded && (
-                      <div className="px-4 pb-4 pt-1 bg-[#120520] border-t border-white/10 space-y-1.5 text-xs">
-                        {c.items.map((item, i) => (
-                          <div
-                            key={i}
-                            className="py-1.5 px-2 rounded flex items-center justify-between gap-3 text-white/80 hover:bg-white/[0.02]"
-                          >
-                            <span>{item.name}</span>
-                            <span className="font-mono font-bold text-white shrink-0">
-                              €{item.cost.toLocaleString()}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-                    )}
+                      {phase.title}
+                    </h4>
+                    <span className="font-mono font-semibold text-base text-[#A78BFA] shrink-0">
+                      {phase.totalDisplay}
+                    </span>
                   </div>
-                );
-              })}
+
+                  <div className="space-y-1 text-xs sm:text-sm text-[#726C84]">
+                    {phase.meta.map((line, i) => (
+                      <p key={i}>{line}</p>
+                    ))}
+                  </div>
+
+                  <div className="overflow-x-auto rounded-xl border border-white/[0.08] bg-[#09080E]">
+                    <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                      <thead>
+                        <tr className="border-b border-white/[0.08] bg-white/[0.02] text-xs font-mono text-[#726C84]">
+                          <th className="py-2.5 px-4 whitespace-nowrap">Category</th>
+                          <th className="py-2.5 px-4">Itemized specification</th>
+                          <th className="py-2.5 px-4 text-right whitespace-nowrap">
+                            Est. cost (EUR)
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-white/[0.06]">
+                        {phase.items.map((item, idx) => (
+                          <tr key={idx} className="text-[#A8A2B8]">
+                            <td className="py-3 px-4 font-semibold text-[#FAFAFA] whitespace-nowrap align-top">
+                              {item.category}
+                            </td>
+                            <td className="py-3 px-4 min-w-[260px] leading-relaxed">
+                              {item.spec}
+                            </td>
+                            <td className="py-3 px-4 text-right font-mono font-medium text-[#FAFAFA] whitespace-nowrap align-top">
+                              {item.costDisplay}
+                            </td>
+                          </tr>
+                        ))}
+                        <tr className="bg-white/[0.03] font-bold text-[#FAFAFA]">
+                          <td className="py-3 px-4 whitespace-nowrap font-mono text-xs text-[#A78BFA]">
+                            {phase.totalLabel || (phase.id === 'phase-1' ? 'Phase 1 total' : 'Phase 2 total')}
+                          </td>
+                          <td className="py-3 px-4 text-[#A8A2B8] font-medium">
+                            {phase.cabinetsOnlyNote}
+                          </td>
+                          <td className="py-3 px-4 text-right font-mono text-[#FAFAFA] whitespace-nowrap">
+                            {phase.totalDisplay}
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              ))}
             </div>
           )}
         </div>

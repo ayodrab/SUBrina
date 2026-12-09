@@ -1,107 +1,99 @@
 import React from 'react';
 import { PAYPAL_POOL_URL } from '../data';
-import subrinaMockupWide from '../assets/images/subrina_mockup_wide.jpeg';
+import heroSystemImg from '../assets/images/system updated.jpg';
 
 export const Hero: React.FC = () => {
   return (
-    <section className="relative overflow-hidden bg-[#19092b] text-[#fdf4ff] pt-8 sm:pt-14 pb-12 sm:pb-16 border-b border-white/10">
-      {/* Background Hero Image (Mockup) with subtle directional gradient */}
-      <div className="absolute inset-0 pointer-events-none select-none overflow-hidden flex items-start sm:items-center justify-center lg:justify-end">
-        <div className="relative w-full lg:w-[85%] xl:w-[78%] h-full flex items-start sm:items-center justify-center lg:justify-end">
-          <img
-            src={subrinaMockupWide}
-            alt="SUBrina soundsystem concept 3D mockup render"
-            role="presentation"
-            className="w-[90%] sm:w-full h-auto max-h-[75%] sm:max-h-full object-contain object-top sm:object-right opacity-40 sm:opacity-55 lg:opacity-75 filter contrast-[1.08] brightness-[1.02] scale-100 sm:scale-105 drop-shadow-[0_20px_50px_rgba(0,0,0,0.9)]"
-            loading="eager"
-          />
-        </div>
+    <section className="relative overflow-hidden bg-[#09080E] text-[#FAFAFA] pt-12 sm:pt-20 pb-14 sm:pb-24 border-b border-white/[0.07]">
+      {/* Subtle atmospheric violet stage light */}
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(ellipse 65% 50% at 70% 25%, rgba(139, 92, 246, 0.14), transparent 70%)',
+        }}
+        aria-hidden="true"
+      />
 
-        {/* Directional gradients protecting text contrast on the left */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#19092b] via-[#19092b]/90 sm:via-[#19092b]/70 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#19092b] via-transparent to-[#19092b]/50 sm:to-transparent" />
-      </div>
+      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 md:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left Column: Clean Editorial Lead */}
+          <div className="lg:col-span-6 max-w-xl">
+            <span className="editorial-kicker">Berlin community soundsystem · Build underway now</span>
 
-      {/* Ambient background glows */}
-      <div className="absolute top-1/4 -left-40 w-80 h-80 rounded-full bg-[#ec4899]/15 blur-3xl pointer-events-none" />
-      <div className="absolute top-1/3 -right-40 w-80 h-80 rounded-full bg-[#a855f7]/15 blur-3xl pointer-events-none" />
+            <h1
+              className="text-[2.5rem] sm:text-5xl lg:text-[3.75rem] font-extrabold tracking-[-0.035em] leading-[1.02] text-[#FAFAFA] mb-6"
+              style={{ fontFamily: 'var(--display)' }}
+            >
+              Help us bring{' '}
+              <span className="text-[#A78BFA]">SUBrina</span>{' '}
+              <em>to life.</em>
+            </h1>
 
-      <div className="relative max-w-5xl mx-auto px-4 sm:px-6 md:px-10 z-10">
-        {/* Name and Headline */}
-        <div className="mb-4">
-          <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-[#FFB400] text-[#1e0538] border border-[#1e0538] shadow-[2px_2px_0_#1e0538] mb-4">
-            <span>SUBrina Soundsystem Build</span>
-          </span>
+            <div className="space-y-4 text-base sm:text-[1.0625rem] text-[#A8A2B8] leading-relaxed">
+              <p className="text-lg font-semibold text-[#FAFAFA] leading-snug">
+                We’re Ayo &amp; Burcu, and we’re building a mobile community soundsystem.
+              </p>
 
-          <h1
-            className="text-4xl sm:text-6xl lg:text-7xl font-black uppercase tracking-[-0.04em] leading-[0.95] text-[#fdf4ff]"
-            style={{ fontFamily: 'var(--display)' }}
-          >
-            Help us bring<br />
-            <span className="text-[#f43f5e]">SUBrina to life.</span>
-          </h1>
-        </div>
+              <p>
+                We’re doing this to support artists in the Berlin scene and nurture free culture here. Having SUBrina means we can team up with other collectives to co-organise open airs and gatherings in unique spaces—putting on high-quality events more affordably so artists can hopefully make a living too.
+              </p>
 
-        {/* Warm Personal Intro */}
-        <div className="max-w-2xl space-y-4 text-base sm:text-lg text-[#fdf4ff]/90 leading-relaxed font-normal mb-8">
-          <p className="font-semibold text-lg sm:text-xl text-[#FFB400]">
-            We’re Ayo & Burcu, and we’re building a mobile soundsystem that's one step above a funktion one.
-          </p>
+              <p className="text-[#FAFAFA]/90 font-medium">
+                Big, dirty stinkin’ bass. Crystal clear sound that doesn’t feel too loud.
+              </p>
 
-          <p>
-            Between us and you, there are parties, weddings, retreats, small festivals and burn-style gatherings happening all the time. We rent or bring our own stuff but getting top of the line stuff is either too expensive or complicated. We want to change that.
-          </p>
+              <p className="pt-4 text-sm sm:text-base text-[#A8A2B8] border-t border-white/[0.08]">
+                It’s happening—we’ve already started building and are ordering all the parts for the SAWMOD tops now! We’re raising{' '}
+                <strong className="font-mono text-[#FAFAFA] font-medium tabular-nums">
+                  €5,871–€6,945
+                </strong>{' '}
+                for the full system (with{' '}
+                <strong className="font-mono text-[#A78BFA] font-medium tabular-nums">
+                  €3,296
+                </strong>{' '}
+                as the minimum to cover the tops amp and DSP so Phase 1 can play first), aiming to finish over winter and have her ready by spring.
+              </p>
+            </div>
 
-          <p>
-            It’s time we got the good stuff going. Big, dirty stinkin' bass. Crystal clear sound that doesn't feel too loud.
-          </p>
+            <div className="flex flex-wrap items-center gap-3.5 mt-8">
+              <a
+                href={PAYPAL_POOL_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-clean btn-clean-primary px-6 py-3 text-sm"
+              >
+                Chip in via PayPal ↗
+              </a>
 
-          <div className="p-4 sm:p-5 rounded-2xl bg-[#25123d]/90 border border-white/15 text-sm sm:text-base text-white/95">
-            <p>
-              We’re raising <strong>€11,385</strong> through fundraiser events and direct donations to build SUBrina, with help from Horner Audio. The plan is to build over winter and have her ready by spring, in time for outdoor dancing.
-            </p>
+              <a
+                href="#progress"
+                className="btn-clean btn-clean-secondary px-5 py-3 text-sm"
+              >
+                See build progress ↓
+              </a>
+            </div>
           </div>
-        </div>
 
-        {/* Primary Call to Action Buttons */}
-        <div className="flex flex-wrap items-center gap-4">
-          <a
-            href={PAYPAL_POOL_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="button-pop button-pop-primary py-3.5 sm:py-4 px-7 sm:px-8 text-sm sm:text-base font-black inline-flex items-center justify-center shadow-lg"
-          >
-            <span>Chip in via PayPal ↗</span>
-          </a>
+          {/* Right Column: Framed Product Showcase */}
+          <figure className="lg:col-span-6 m-0">
+            <div className="bento-panel p-2">
+              <div className="overflow-hidden rounded-xl bg-[#09080E]">
+                <img
+                  src={heroSystemImg}
+                  alt="SUBrina soundsystem concept render — two metallic purple SAWMOD horn tops pole-mounted above four ported horn subwoofers"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-auto object-cover aspect-[16/9]"
+                  loading="eager"
+                />
+              </div>
+            </div>
 
-          <a
-            href="#events"
-            className="button-pop button-pop-secondary py-3.5 sm:py-4 px-6 sm:px-7 text-xs sm:text-sm font-black bg-[#25123d] text-white hover:bg-[#341753]"
-          >
-            <span>Come to a fundraiser ↓</span>
-          </a>
-        </div>
-      </div>
-
-      {/* Gentle Ticker */}
-      <div className="mt-12 -rotate-1 bg-[#FFB400] text-[#19092b] border-y-2 border-[#1e0538] shadow-[0_4px_0_#ec4899] overflow-hidden">
-        <div className="ticker-tape py-2">
-          <div className="ticker-track text-xs sm:text-sm font-black uppercase tracking-wider">
-            <span>✳ SUBRINA SOUNDSYSTEM</span>
-            <span>✦ AYO & BURCU WITH HORNER AUDIO</span>
-            <span>☻ COMMUNITY FUNDRAISER & DANCING</span>
-            <span>✳ WINTER BUILD · SPRING OUTDOOR LAUNCH</span>
-            <span>✦ 2 SAWMOD TOPS & 4 REFLEX SUBS</span>
-            <span>☻ CHIP IN OR COME DANCE WITH US</span>
-          </div>
-          <div className="ticker-track text-xs sm:text-sm font-black uppercase tracking-wider" aria-hidden="true">
-            <span>✳ SUBRINA SOUNDSYSTEM</span>
-            <span>✦ AYO & BURCU WITH HORNER AUDIO</span>
-            <span>☻ COMMUNITY FUNDRAISER & DANCING</span>
-            <span>✳ WINTER BUILD · SPRING OUTDOOR LAUNCH</span>
-            <span>✦ 2 SAWMOD TOPS & 4 REFLEX SUBS</span>
-            <span>☻ CHIP IN OR COME DANCE WITH US</span>
-          </div>
+            <figcaption className="mt-3 flex items-center justify-between gap-3 text-xs font-mono text-[#726C84] px-1">
+              <span>3D design concept mockup</span>
+              <span>JW Audio SAWMOD tops · 4× 12&quot; horn subs</span>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>

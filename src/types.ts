@@ -15,10 +15,13 @@ export interface Donor {
 export interface FundraisingMilestone {
   id: string;
   targetAmount: number;
+  targetLabel?: string;
   title: string;
   summary: string;
   details: string;
   isKeyHeart?: boolean;
+  isMinimumStart?: boolean;
+  isNiceToHave?: boolean;
   tag: string;
 }
 
@@ -33,31 +36,44 @@ export interface BudgetItem {
   specs: string;
 }
 
-export interface BudgetLineItem {
-  name: string;
-  cost: number;
+export interface MasterBudgetRow {
+  phase: string;
+  scope: string;
+  cabinetsOnly: string;
+  completeWithAmps: string;
+  isTotal?: boolean;
 }
 
-export interface BudgetCategory {
+export interface BudgetPhaseLineItem {
+  category: string;
+  spec: string;
+  costDisplay: string;
+  minCost: number;
+  maxCost: number;
+}
+
+export interface BudgetPhaseDetail {
   id: string;
-  name: string;
-  subtotal: number;
-  items: BudgetLineItem[];
+  title: string;
+  totalLabel?: string;
+  totalDisplay: string;
+  cabinetsOnlyNote: string;
+  meta: string[];
+  items: BudgetPhaseLineItem[];
 }
 
-export interface BudgetSummary {
-  net_subtotal: number;
-  contingency_buffer: number;
-  grand_total: number;
-}
-
-export interface BudgetData {
-  project: string;
-  location: string;
-  currency: string;
-  buffer_percentage: number;
-  summary: BudgetSummary;
-  categories: BudgetCategory[];
+export interface MasterProjectBudget {
+  title: string;
+  subtitle: string;
+  minimumStartRange: string;
+  minimumStartAmount: number;
+  fullSystemRange: string;
+  fullSystemMin: number;
+  fullSystemMax: number;
+  cabinetsOnlyRange: string;
+  vatNote: string;
+  summaryRows: MasterBudgetRow[];
+  phases: BudgetPhaseDetail[];
 }
 
 export interface EventItem {
@@ -73,7 +89,7 @@ export interface EventItem {
   lineup: string[];
   tags: string[];
   ticketPrice: string;
-  status: 'upcoming' | 'selling_fast' | 'free_entry' | 'fundraiser_special';
+  status: 'upcoming' | 'past' | 'selling_fast' | 'free_entry' | 'fundraiser_special';
   ticketLink?: string;
 }
 

@@ -3,17 +3,15 @@ import { Menu, X } from 'lucide-react';
 import { PAYPAL_POOL_URL } from '../data';
 
 interface NavbarProps {
-  totalRaised: number;
-  goal: number;
+  totalRaised?: number;
+  goal?: number;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ totalRaised, goal }) => {
+export const Navbar: React.FC<NavbarProps> = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const percent = Math.min(100, Math.round((totalRaised / goal) * 100));
 
   const navLinks = [
-    { label: "Where She'll Play", href: '#where' },
-    { label: 'Fundraisers', href: '#events' },
+    { label: 'Events', href: '#events' },
     { label: 'The Build', href: '#the-build' },
     { label: 'Budget', href: '#budget' },
     { label: 'FAQ', href: '#faq' },
@@ -21,64 +19,50 @@ export const Navbar: React.FC<NavbarProps> = ({ totalRaised, goal }) => {
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-[#19092b]/95 backdrop-blur-md border-b-2 border-[#2e1065] text-[#fdf4ff]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 h-20 flex items-center justify-between gap-4">
-        {/* Wordmark */}
-        <a href="#" className="flex items-center gap-3 group text-decoration-none">
-          <div className="w-10 h-10 rounded-2xl bg-[#ec4899] text-[#19092b] border-2 border-[#FFB400] grid place-items-center shadow-[3px_3px_0_#FFB400] group-hover:rotate-6 transition-transform">
-            <span className="text-xl leading-none select-none">🔊</span>
-          </div>
-          <div className="flex flex-col">
-            <span
-              className="text-2xl sm:text-3xl font-black tracking-tight text-[#fdf4ff] uppercase leading-none"
-              style={{ fontFamily: 'var(--display)' }}
-            >
-              SUB<span className="text-[#f43f5e]">RINA</span>
-            </span>
-            <span className="text-[10px] font-black uppercase tracking-wider text-[#FFB400] leading-none mt-1">
-              soundsystem build
-            </span>
-          </div>
+    <header className="sticky top-0 z-40 bg-[#09080E]/80 backdrop-blur-xl border-b border-white/[0.07] text-[#FAFAFA]">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 md:px-10 h-16 flex items-center justify-between gap-8">
+        {/* Zone 1: Single-line Brand Wordmark */}
+        <a
+          href="#"
+          className="text-lg sm:text-xl font-bold tracking-tight text-[#FAFAFA] whitespace-nowrap shrink-0 hover:opacity-90 transition-opacity"
+          style={{ fontFamily: 'var(--display)' }}
+        >
+          SUB<span className="text-[#A78BFA]">rina</span>
         </a>
 
-        {/* Desktop Nav Links */}
-        <nav className="hidden lg:flex items-center gap-5 text-xs font-black uppercase tracking-wider text-[#fdf4ff]/80">
+        {/* Zone 2: 5 Clean Single-Line Nav Links */}
+        <nav
+          aria-label="Primary"
+          className="hidden md:flex items-center gap-7 text-sm font-medium text-[#A8A2B8]"
+        >
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="hover:text-[#FFB400] transition-colors"
+              className="whitespace-nowrap shrink-0 hover:text-[#FAFAFA] transition-colors"
             >
               {link.label}
             </a>
           ))}
         </nav>
 
-        {/* Right Action & PayPal Chip In + Hamburger */}
-        <div className="flex items-center gap-3">
-          <div className="hidden sm:flex flex-col items-end text-right pr-1">
-            <span className="text-[11px] font-black uppercase text-[#FFB400] tracking-wider">
-              €{totalRaised.toLocaleString()} / €{goal.toLocaleString()}
-            </span>
-            <span className="text-[10px] text-[#fdf4ff]/60 font-bold">
-              {percent}% funded
-            </span>
-          </div>
-
+        {/* Zone 3: Single Primary Action + Mobile Drawer Toggle */}
+        <div className="flex items-center gap-3 shrink-0">
           <a
             href={PAYPAL_POOL_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline-flex button-pop button-pop-primary text-xs py-2.5 px-5"
+            className="hidden sm:inline-flex btn-clean btn-clean-primary text-xs py-2 px-4 min-h-[38px]"
           >
-            <span>Chip in via PayPal ↗</span>
+            Chip in ↗
           </a>
 
-          {/* Hamburger Menu Toggle Button */}
           <button
+            type="button"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="w-10 h-10 rounded-2xl bg-[#25123d] border-2 border-[#FFB400] text-[#FFB400] grid place-items-center hover:bg-[#ec4899] hover:text-white transition-colors cursor-pointer shadow-[3px_3px_0_#1e0538] lg:hidden"
-            aria-label="Toggle Navigation Menu"
+            className="w-11 h-11 rounded-lg bg-white/[0.04] border border-white/[0.1] text-[#FAFAFA] grid place-items-center hover:border-white/25 transition-colors cursor-pointer md:hidden"
+            aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={isMenuOpen}
           >
             {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -87,40 +71,29 @@ export const Navbar: React.FC<NavbarProps> = ({ totalRaised, goal }) => {
 
       {/* Mobile Drawer */}
       {isMenuOpen && (
-        <div className="lg:hidden bg-[#19092b] border-b-4 border-[#f43f5e] px-4 sm:px-6 py-6 animate-in slide-in-from-top-4 duration-200">
-          <div className="max-w-7xl mx-auto flex flex-col gap-4">
-            <div className="flex items-center justify-between pb-3 border-b border-white/15">
-              <span className="text-xs font-black uppercase tracking-wider text-[#FFB400]">
-                Quick Navigation
-              </span>
-              <span className="text-xs text-[#ec4899] font-bold">
-                €{totalRaised.toLocaleString()} of €{goal.toLocaleString()}
-              </span>
-            </div>
-
-            <div className="grid grid-cols-2 gap-2.5">
+        <div className="md:hidden bg-[#110F18] border-t border-white/[0.08] border-b border-white/[0.08] px-4 sm:px-6 py-5">
+          <div className="max-w-6xl mx-auto flex flex-col gap-3">
+            <div className="grid grid-cols-2 gap-2">
               {navLinks.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
                   onClick={() => setIsMenuOpen(false)}
-                  className="p-3 rounded-xl bg-[#25123d] border border-white/10 text-xs font-black uppercase tracking-wider text-white hover:text-[#FFB400] hover:border-[#FFB400] transition-colors"
+                  className="min-h-[44px] px-3.5 py-2.5 rounded-lg bg-white/[0.03] border border-white/[0.08] text-sm font-medium text-[#FAFAFA]/90 hover:text-white hover:border-white/20 transition-colors flex items-center"
                 >
                   {link.label}
                 </a>
               ))}
             </div>
 
-            <div className="pt-2">
-              <a
-                href={PAYPAL_POOL_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full button-pop button-pop-primary py-3 px-5 text-xs text-center font-black flex items-center justify-center"
-              >
-                <span>Chip in via PayPal Pool ↗</span>
-              </a>
-            </div>
+            <a
+              href={PAYPAL_POOL_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full btn-clean btn-clean-primary py-3 px-5 text-sm text-center"
+            >
+              Chip in via PayPal ↗
+            </a>
           </div>
         </div>
       )}

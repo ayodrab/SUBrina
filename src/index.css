@@ -1,40 +1,43 @@
 @import "tailwindcss";
 
 :root {
-  --canvas: #19092b;
-  --canvas-card: #25123d;
-  --paper: #fdf4ff;
-  --cream: #faf5ff;
-  --pink: #f43f5e;
-  --hot-pink: #ec4899;
-  --purple: #a855f7;
-  --purple-deep: #2e1065;
-  --yellow: #FFB400;
-  --cyan: #38bdf8;
-  --ink: #1e0538;
-  --line-light: rgba(255, 255, 255, 0.15);
-  --line-dark: rgba(30, 5, 56, 0.18);
-  --radius: 1.2rem;
-  --display: "Arial Black", "Outfit", -apple-system, sans-serif;
-  --serif: Georgia, "Times New Roman", serif;
-  --body: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
+  --canvas: #09080e;
+  --canvas-surface: #110f18;
+  --canvas-elevated: #171421;
+  --ink-primary: #fafafa;
+  --ink-secondary: #a8a2b8;
+  --ink-muted: #726c84;
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --violet: #8b5cf6;
+  --violet-soft: #a78bfa;
+  --emerald: #34d399;
+  --display: "Archivo", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
-  color: var(--paper);
+  color: var(--ink-primary);
   background-color: var(--canvas);
-  font-family: var(--body);
+  font-family: var(--display);
   font-size: 16px;
-  line-height: 1.5;
+  line-height: 1.62;
+  letter-spacing: 0.005em;
+  -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
 
-/* Typography Rules */
-h1, h2, h3 {
+/* Crisp Neo-Grotesk Display + Editorial Italic Flourish */
+h1, h2, h3, h4 {
   font-family: var(--display);
-  text-transform: uppercase;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
   margin-top: 0;
 }
 
@@ -42,219 +45,103 @@ h1 em, h2 em, h3 em {
   font-family: var(--serif);
   font-style: italic;
   font-weight: 400;
-  letter-spacing: -0.02em;
-  text-transform: none;
+  letter-spacing: -0.01em;
 }
 
-/* Section Kicker */
-.section-kicker {
-  margin: 0 0 1.5rem;
-  font: 800 0.72rem/1.2 var(--body);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  padding-bottom: 0.8rem;
-  border-bottom: 1px solid var(--line-light);
-  color: var(--yellow);
+.font-mono {
+  font-family: var(--mono);
 }
 
-.section-kicker.dark {
-  border-bottom-color: var(--line-dark);
-  color: var(--pink);
+/* Accessible Keyboard Focus */
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--violet-soft);
+  outline-offset: 3px;
+  border-radius: 8px;
 }
 
-.eyebrow {
-  margin: 0 0 1.4rem;
-  font: 800 0.75rem/1.2 var(--body);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+/* Clean Quiet Section Index Label */
+.editorial-kicker {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--violet-soft);
+  margin-bottom: 0.6rem;
 }
 
-.eyebrow::before {
-  content: "✳ ";
-  color: var(--yellow);
+/* Clean Bento Surface Panel (Framer / Plastic Audio inspired) */
+.bento-panel {
+  background: var(--canvas-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 16px;
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
 }
 
-/* Playful Pop Buttons */
-.button-pop {
+/* Primary Stark White & Secondary Dark-Glass Action Buttons */
+.btn-clean {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.65rem;
-  padding: 0.9rem 1.4rem;
-  border: 2px solid var(--ink);
-  border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 900;
-  letter-spacing: 0.06em;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.625rem 1.35rem;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   text-decoration: none;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.button-pop-primary {
-  background: var(--yellow);
-  color: var(--ink);
-  box-shadow: 4px 4px 0 var(--ink);
-}
-
-.button-pop-primary:hover {
-  transform: translate(-2px, -3px);
-  box-shadow: 6px 7px 0 var(--pink);
-}
-
-.button-pop-secondary {
-  background: var(--paper);
-  color: var(--ink);
-  box-shadow: 4px 4px 0 var(--ink);
-}
-
-.button-pop-secondary:hover {
-  transform: translate(-2px, -3px);
-  box-shadow: 6px 7px 0 var(--yellow);
-}
-
-.button-pop-pink {
-  background: var(--pink);
-  color: #fff;
-  box-shadow: 4px 4px 0 var(--ink);
-}
-
-.button-pop-pink:hover {
-  transform: translate(-2px, -3px);
-  box-shadow: 6px 7px 0 var(--yellow);
-}
-
-/* Playful Card Tilts & Animations */
-.tilt-left {
-  transform: rotate(-1.5deg);
-  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease-out;
-}
-
-.tilt-right {
-  transform: rotate(1.5deg);
-  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease-out;
-}
-
-.tilt-left:hover, .tilt-right:hover {
-  transform: rotate(0deg) translateY(-8px) scale(1.01);
-}
-
-/* Playful Sticker Badge */
-.sticker {
-  display: inline-block;
-  padding: 0.45rem 1rem;
-  border: 2px solid var(--ink);
-  border-radius: 49% 51% 48% 52% / 53% 48% 52% 47%;
-  font-family: var(--display);
-  font-size: 0.72rem;
-  font-weight: 900;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  box-shadow: 3px 3px 0 var(--ink);
-}
-
-/* Brewitty-Inspired Pixel Badge & Micro Elements */
-.pixel-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.3rem 0.65rem;
-  font-family: ui-monospace, SFMono-Regular, "Courier New", monospace;
-  font-size: 0.7rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  border: 2px solid var(--ink);
-  border-radius: 4px;
-  box-shadow: 2px 2px 0 var(--ink);
-}
-
-.pixel-badge-yellow {
-  background: var(--yellow);
-  color: var(--ink);
-}
-
-.pixel-badge-pink {
-  background: var(--hot-pink);
-  color: white;
-}
-
-.pixel-badge-cyan {
-  background: var(--cyan);
-  color: var(--ink);
-}
-
-.pixel-badge-purple {
-  background: var(--purple);
-  color: white;
-}
-
-/* 3-Step Interactive Process Pill */
-.step-tab-button {
-  padding: 0.75rem 1.25rem;
-  border: 2px solid var(--ink);
-  border-radius: 999px;
-  font-family: var(--display);
-  font-size: 0.75rem;
-  font-weight: 900;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.step-tab-button.active {
-  background: var(--yellow);
-  color: var(--ink);
-  box-shadow: 4px 4px 0 var(--pink);
-  transform: translate(-2px, -2px);
-}
-
-.step-tab-button.inactive {
-  background: #25123d;
-  color: rgba(253, 244, 255, 0.75);
-  border-color: rgba(255, 255, 255, 0.2);
-}
-
-.step-tab-button.inactive:hover {
-  background: #2e1065;
-  color: #fff;
-  border-color: var(--yellow);
-}
-
-/* Running Ticker Marquee */
-.ticker-tape {
-  display: flex;
-  overflow: hidden;
-  user-select: none;
   white-space: nowrap;
-}
-
-.ticker-track {
-  display: flex;
   flex-shrink: 0;
-  align-items: center;
-  gap: 2rem;
-  padding: 0.85rem 0;
-  animation: ticker-roll 25s linear infinite;
-  font-family: var(--display);
-  font-size: 0.88rem;
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease;
 }
 
-@keyframes ticker-roll {
-  from {
-    transform: translateX(0);
+.btn-clean-primary {
+  background: #fafafa;
+  color: #09080e;
+  border: 1px solid #fafafa;
+}
+
+.btn-clean-primary:hover {
+  background: #e4e0ef;
+  border-color: #e4e0ef;
+  transform: translateY(-1px);
+}
+
+.btn-clean-secondary {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ink-primary);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.btn-clean-secondary:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.28);
+  transform: translateY(-1px);
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-  to {
-    transform: translateX(-100%);
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
-/* Custom scrollbar */
+/* Subtle Scrollbar */
 ::-webkit-scrollbar {
   width: 10px;
 }
@@ -262,10 +149,10 @@ h1 em, h2 em, h3 em {
   background: var(--canvas);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--purple-deep);
+  background: #242031;
   border: 2px solid var(--canvas);
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--pink);
+  background: var(--violet);
 }
