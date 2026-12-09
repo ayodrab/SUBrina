@@ -45,8 +45,6 @@ export const SoundHireAndFaq: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* FAQ Accordion List */}
           <div className="lg:col-span-8">
-            <span className="editorial-kicker">05 · Questions &amp; answers</span>
-
             <h2
               className="text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold tracking-[-0.03em] leading-[1.08] mb-8 text-[#FAFAFA]"
               style={{ fontFamily: 'var(--display)' }}

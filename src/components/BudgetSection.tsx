@@ -24,8 +24,6 @@ export const BudgetSection: React.FC = () => {
     >
       <div className="max-w-6xl mx-auto">
         <div className="max-w-3xl mb-10">
-          <span className="editorial-kicker">04 · Transparent Budget · High-Output Spec</span>
-
           <h2
             className="text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold tracking-[-0.03em] leading-[1.08] text-[#FAFAFA]"
             style={{ fontFamily: 'var(--display)' }}

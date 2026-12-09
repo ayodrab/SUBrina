@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { ChevronDown, X } from 'lucide-react';
 import litUpSawmodImg from '../assets/images/lit_up_sawmod.jpg';
 import subLightImg from '../assets/images/sub_light.jpeg';
-import subrinaMockupImg from '../assets/images/subrina_mockup.jpeg';
+import cncRouterImg from '../assets/images/CNC_router_img.jpg';
 import { BuildGallery } from './BuildGallery';
 
 export const TheSoundSystem: React.FC = () => {
@@ -22,8 +22,6 @@ export const TheSoundSystem: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left Column: Narrative + Phased Build */}
           <div className="lg:col-span-7 max-w-2xl">
-            <span className="editorial-kicker">03 · The Build</span>
-
             <h2
               className="text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold tracking-[-0.03em] leading-[1.08] text-[#FAFAFA]"
               style={{ fontFamily: 'var(--display)' }}
@@ -76,7 +74,7 @@ export const TheSoundSystem: React.FC = () => {
             </div>
           </div>
 
-          {/* Right Column: Framed Workshop Stack Render */}
+          {/* Right Column: Framed Workshop CNC Image */}
           <figure className="lg:col-span-5 m-0">
             <div className="bento-panel p-2">
               <div className="relative overflow-hidden rounded-xl bg-[#09080E]">
@@ -84,18 +82,18 @@ export const TheSoundSystem: React.FC = () => {
                   type="button"
                   onClick={() =>
                     setActiveModalImage({
-                      src: subrinaMockupImg,
-                      title: 'SUBrina Soundsystem (3D Concept Mockup)',
+                      src: cncRouterImg,
+                      title: 'Berlin Workshop CNC Fabrication',
                       description:
-                        'Visual 3D design concept showing two SAWMOD tops stacked above four subwoofers.',
+                        'CNC-routing BB/BB birch multiplex cabinet panels, handles, and waveguides in the Berlin workshop.',
                     })
                   }
                   className="w-full block cursor-pointer group focus-visible:outline-none"
-                  aria-label="Enlarge SUBrina soundsystem 3D concept mockup"
+                  aria-label="Enlarge Berlin workshop CNC fabrication photo"
                 >
                   <img
-                    src={subrinaMockupImg}
-                    alt="SUBrina soundsystem 3D concept mockup in workshop setting — two SAWMOD tops above four subwoofers"
+                    src={cncRouterImg}
+                    alt="CNC router cutting birch multiplex speaker cabinet panels in the Berlin workshop"
                     referrerPolicy="no-referrer"
                     className="w-full h-auto object-cover group-hover:scale-[1.015] transition-transform duration-300"
                   />
@@ -103,8 +101,8 @@ export const TheSoundSystem: React.FC = () => {
               </div>
             </div>
             <figcaption className="mt-3 flex items-center justify-between text-xs font-mono text-[#726C84] flex-wrap gap-2 px-1">
-              <span className="text-[#A78BFA]">3D design concept mockup</span>
-              <span>JW Audio tops · 4× 12&quot; ported horn subs</span>
+              <span className="text-[#A78BFA]">Berlin workshop CNC build</span>
+              <span>Birch multiplex · 2× tops &amp; 4× 12&quot; subs</span>
             </figcaption>
           </figure>
         </div>

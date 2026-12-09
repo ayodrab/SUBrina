@@ -20,8 +20,6 @@ export const SupportersWall: React.FC<SupportersWallProps> = ({ donors }) => {
     >
       <div className="max-w-6xl mx-auto">
         <div className="text-center max-w-xl mx-auto mb-10">
-          <span className="editorial-kicker">06 · Community Supporters</span>
-
           <h2
             className="text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold tracking-[-0.03em] leading-[1.08] text-[#FAFAFA]"
             style={{ fontFamily: 'var(--display)' }}

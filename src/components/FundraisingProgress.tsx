@@ -31,7 +31,6 @@ export const FundraisingProgress: React.FC<FundraisingProgressProps> = ({
         {/* Top Metrics Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-white/[0.08]">
           <div>
-            <span className="editorial-kicker mb-1">01 · Fundraising</span>
             <div className="flex items-baseline gap-3 flex-wrap tabular-nums">
               <span
                 className="text-4xl sm:text-5xl font-extrabold text-[#FAFAFA] tracking-tight"

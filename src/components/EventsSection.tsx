@@ -14,8 +14,6 @@ export const EventsSection: React.FC<EventsSectionProps> = ({ events }) => {
     >
       <div className="max-w-6xl mx-auto">
         <div className="max-w-2xl mb-10">
-          <span className="editorial-kicker">02 · Past Nights</span>
-
           <h2
             className="text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold tracking-[-0.03em] leading-[1.08] text-[#FAFAFA]"
             style={{ fontFamily: 'var(--display)' }}
